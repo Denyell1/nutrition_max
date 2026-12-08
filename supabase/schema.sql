@@ -48,13 +48,5 @@ create policy "nutri: cada um altera os seus" on public.nutri_registros
 create policy "nutri: cada um apaga os seus" on public.nutri_registros
   for delete to authenticated using ((select auth.uid()) = user_id);
 
--- Usada pelo workflow que evita a pausa do plano gratuito: faz uma consulta real no banco sem expor dados.
-create or replace function public.keepalive()
-returns integer
-language sql
-security invoker
-set search_path = ''
-as $$ select 1 $$;
-
-revoke execute on function public.keepalive() from public, authenticated;
-grant execute on function public.keepalive() to anon;
+-- A função keepalive, que o workflow usa para o projeto gratuito não ser pausado, já existe neste
+-- projeto: vem do schema do Minhas Finanças. Este arquivo só cria o que é do Nutrition Max (nutri_*).

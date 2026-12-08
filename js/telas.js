@@ -331,6 +331,14 @@ export function viewMissoes() {
 }
 
 /* ---------- Perfil ---------- */
+function instalado() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+function ehIphone() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function instalarHtml() {
+  if (instalado()) return "";
+  if (state.instalar) return '<section class="card"><h2>Instalar o app</h2><p class="nota">Coloque o Nutrition Max na tela inicial e abra como um aplicativo, até sem internet.</p><button class="btn largo" data-act="instalar">Instalar</button></section>';
+  if (ehIphone()) return '<section class="card"><h2>Instalar no iPhone</h2><p class="nota">No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p></section>';
+  return "";
+}
 function linhaToggle(nome, desc, attrs, on) {
   return '<label class="toggle"><span><b>' + nome + "</b>" + (desc ? "<small>" + desc + "</small>" : "") + '</span><input type="checkbox" ' + attrs + (on ? " checked" : "") + "></label>";
 }
@@ -389,7 +397,7 @@ export function viewPerfil() {
     '<button class="link" data-act="metas">Mudar a meta de água (' + fmtL(m.agua) + ")</button></section>" +
     '<section class="card"><h2>Meus alimentos</h2>' + (meus ? '<ul class="linhas">' + meus + "</ul>" : '<p class="vazio">Alimentos que você cadastrar ou ler pelo código de barras aparecem aqui.</p>') + "</section>" +
     '<section class="card"><h2>Refeições salvas</h2>' + (combos ? '<ul class="linhas">' + combos + "</ul>" : '<p class="vazio">Monte um prato e toque em “Salvar como refeição” para repetir com um toque.</p>') + "</section>" +
-    (state.instalar ? '<section class="card"><h2>Instalar</h2><p class="nota">Coloque o Nutrition Max na tela inicial e abra como um app, até sem internet.</p><button class="btn largo" data-act="instalar">Instalar no aparelho</button></section>' : "") +
+    instalarHtml() +
     '<section class="card"><h2>Aparência</h2><div class="seg tres">' + temas + "</div></section>" +
     '<section class="card"><h2>Seus dados</h2><p class="nota">Planilhas em CSV, que abrem no Excel e no Google Planilhas.</p><div class="acoes2"><button class="btn ghost" data-act="csv" data-v="itens">Baixar diário</button><button class="btn ghost" data-act="csv" data-v="pesos">Baixar pesagens</button></div>' +
     '<button class="link perigo" data-act="apagartudo">Apagar todos os meus dados</button></section>' +

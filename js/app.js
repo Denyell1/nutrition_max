@@ -1026,7 +1026,8 @@ function actInstalar() {
   ev.prompt();
   renderView();
 }
-function onInstalavel(ev) { ev.preventDefault(); state.instalar = ev; }
+function onInstalavel(ev) { ev.preventDefault(); state.instalar = ev; if (state.tab === "perfil") renderView(); }
+function onInstalado() { state.instalar = null; toast("App instalado na tela inicial"); if (state.tab === "perfil") renderView(); }
 
 /* ---------- Eventos ---------- */
 const ACTIONS = {
@@ -1145,4 +1146,5 @@ window.addEventListener("hashchange", onHash);
 window.addEventListener("online", onOnline);
 window.addEventListener("offline", renderSync);
 window.addEventListener("beforeinstallprompt", onInstalavel);
+window.addEventListener("appinstalled", onInstalado);
 start();

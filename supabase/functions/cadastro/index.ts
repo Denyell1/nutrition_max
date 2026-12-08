@@ -2,7 +2,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 // Cria a conta já confirmada, sem mandar e-mail: o plano grátis do Supabase só manda
 // 2 e-mails por hora, e isso travava quem tentava criar conta.
-// O cadastro é público, então o app chama sem token e a função roda com verify_jwt desligado.
+// O cadastro é público: o app chama só com a chave anon no cabeçalho, sem sessão de usuário.
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
